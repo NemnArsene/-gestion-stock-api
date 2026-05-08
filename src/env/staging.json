@@ -1,0 +1,60 @@
+{
+  "env": "staging",
+  "port": 3001,
+  "host": "api",
+  "db": {
+    "host": "mongodb",
+    "name": "gestion_stock",
+    "auth": {
+      "user": "",
+      "password": ""
+    }
+  },
+  "jwt": {
+    "secret": "gestion_stock-staging-secret-key",
+    "expiration": "24h"
+  },
+  "baseUrl": "https://staging.gestion-stock.com/",
+  "basePath": "api/v1",
+  "rabbitmq": {
+    "hostname": "staging-rabbitmq.gestion-stock.com",
+    "port": 5672,
+    "protocol": "amqp",
+    "username": "gestion-stock",
+    "password": "staging-password"
+  },
+  "fluentdHost": "staging-fluentd.gestion-stock.com",
+  "microservices": {
+    "queue": {
+      "port": 3001,
+      "host": "queue-api"
+    },
+    "payment": {
+      "port": 3002,
+      "host": "payment-api"
+    },
+    "notification": {
+      "port": 3003,
+      "host": "notification-api"
+    }
+  },
+  "features": {
+    "activeSwitch": true,
+    "isMockOtp": false,
+    "isDisableOrderProcess": false,
+    "isSendingDataViaEndpoint": true,
+    "appDisabled": false,
+    "maintenanceType": "maintenance",
+    "maintenanceMessage": "L'application est temporairement en maintenance. Nous revenons très bientôt."
+  },
+  "cors": {
+    "origin": "https://gestion-stock.com",
+    "credentials": true
+  },
+  "swagger": {
+    "title": "Gestion de Stock API - Staging",
+    "description": "API pour la plateforme de gestion de stock - Environnement de test",
+    "version": "1.0",
+    "path": "/api"
+  }
+}

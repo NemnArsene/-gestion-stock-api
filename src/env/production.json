@@ -1,0 +1,64 @@
+{
+  "env": "production",
+  "port": 3001,
+  "host": "api",
+  "db": {
+    "host": "mongodb",
+    "name": "gestion_stock",
+    "auth": {
+      "user": "",
+      "password": ""
+    }
+  },
+  "jwt": {
+    "secret": "gestion_stock-production-secret-key-change-in-production",
+    "expiration": "24h"
+  },
+  "baseUrl": "https://api.gestion-stock.com/",
+  "basePath": "api/v1",
+  "rabbitmq": {
+    "hostname": "rabbitmq.gestion-stock.com",
+    "port": 5672,
+    "protocol": "amqps",
+    "username": "gestion-stock",
+    "password": "production-password-change-in-production"
+  },
+  "fluentdHost": "fluentd.gestion-stock.com",
+  "microservices": {
+    "queue": {
+      "port": 3001,
+      "host": "queue-api"
+    },
+    "payment": {
+      "port": 3002,
+      "host": "payment-api"
+    },
+    "notification": {
+      "port": 3003,
+      "host": "notification-api"
+    }
+  },
+  "features": {
+    "activeSwitch": true,
+    "isMockOtp": false,
+    "isDisableOrderProcess": false,
+    "isSendingDataViaEndpoint": true,
+    "appDisabled": false,
+    "maintenanceType": "maintenance",
+    "maintenanceMessage": "L'application est temporairement en maintenance. Nous revenons très bientôt."
+  },
+  "cors": {
+    "origin": "https://gestion-stock.com",
+    "credentials": true
+  },
+  "swagger": {
+    "title": "API Gestion de Stock",
+    "description": "API pour la plateforme de gestion de stock",
+    "version": "1.0",
+    "path": "/api"
+  },
+  "minimalMobileBuildVersion": {
+    "android": "1.0.0",
+    "ios": "1.0.0"
+  }
+}

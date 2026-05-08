@@ -1,0 +1,33 @@
+import { Logger } from '@nestjs/common';
+import { Document, WithId } from 'mongodb';
+import { BaseRepository } from './base.repository';
+import { ServiceInterface } from '../interfaces';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+export declare abstract class BaseService implements ServiceInterface {
+    protected readonly repository?: BaseRepository;
+    protected readonly logger: Logger;
+    protected readonly isSnitchEnabled: boolean;
+    static eventEmitter: EventEmitter2;
+    constructor(repository?: BaseRepository);
+    create(data: Document, operatorId?: any): Promise<QueryResult>;
+    createMany(datas: Document[]): Promise<QueryResult>;
+    findAll(query?: QueryOptions): Promise<getAllResult>;
+    findAllAggregate(aggregation: any[]): Promise<Document[]>;
+    findOne(query: QueryOptions): Promise<WithId<Document>>;
+    findAndModify(query: QueryOptions, data: Document): Promise<WithId<Document>>;
+    count(query: QueryFilter): Promise<number>;
+    update(filter: QueryFilter, data: Document): Promise<QueryResult>;
+    updateMany(filter: QueryFilter, data: Document | any[]): Promise<QueryResult>;
+    getFilterElementsByKeys(query: QueryFilter, keyForFilters: string[]): Promise<Record<string, any[]>>;
+    verifyDataExist(filter: QueryFilter): Promise<boolean>;
+    private validateRepository;
+    private validateData;
+    private validateDataArray;
+    private validateAggregationPipeline;
+    private enrichDocumentData;
+    private cleanUpdateData;
+    private processQueryOptions;
+    private processDateFilter;
+    private logSnitchOperation;
+    private generateSnitchDescription;
+}
